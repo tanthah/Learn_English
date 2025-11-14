@@ -1,0 +1,26 @@
+import mongoose from "mongoose";
+
+const messageSchema = new mongoose.Schema({
+  role: { type: String, enum: ["user", "assistant"], required: true },
+  content: { type: String },
+  audioPath: { type: String },        // nếu có ghi âm hoặc TTS
+  transcript: { type: String },       // văn bản nhận dạng từ giọng nói
+  timestamp: { type: Date, default: Date.now }
+});
+
+const chatHistorySchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+  sessionName: { type: String, default: "Chat session" }, // để xem lại lịch sử
+  topic: { type: String, default: "General" },
+  isEnglishRelated: { type: Boolean, default: true }, //  Lọc chủ đề
+  messages: [messageSchema],
+  createdAt: { type: Date, default: Date.now },
+  updatedAt: { type: Date, default: Date.now }
+});
+
+chatHistorySchema.pre("save", function (next) {
+  this.updatedAt = Date.now();
+  next();
+});
+
+export default mongoose.model("ChatHistory", chatHistorySchema);
