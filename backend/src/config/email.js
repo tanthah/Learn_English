@@ -1,9 +1,8 @@
-// backend/src/config/email.js
 import nodemailer from "nodemailer";
 
 export const transporter = nodemailer.createTransport({
-  host: process.env.EMAIL_HOST,
-  port: process.env.EMAIL_PORT,
+  host: process.env.EMAIL_HOST || "smtp.gmail.com",
+  port: Number(process.env.EMAIL_PORT) || 587,
   secure: false,
   auth: {
     user: process.env.EMAIL_USER,
@@ -11,7 +10,6 @@ export const transporter = nodemailer.createTransport({
   },
 });
 
-// Kiểm tra kết nối
 transporter.verify((error) => {
   if (error) {
     console.error("❌ Email config error:", error);
@@ -19,3 +17,4 @@ transporter.verify((error) => {
     console.log("✅ Email server ready");
   }
 });
+  console.log("=".repeat(50));

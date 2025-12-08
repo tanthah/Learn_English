@@ -13,13 +13,13 @@ import {
   googleCallback,
 } from "../controllers/authController.js";
 import { protect } from "../middleware/auth.js";
-// import {
-//   registerValidation,
-//   loginValidation,
-//   otpValidation,
-//   changePasswordValidation,
-//   validateRequest,
-// } from "../middleware/validator.js";
+import {
+  registerValidation,
+  loginValidation,
+  otpValidation,
+  changePasswordValidation,
+  validateRequest,
+} from "../middleware/validator.js";
 
 const router = express.Router();
 
